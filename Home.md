@@ -4,6 +4,7 @@ Welcome to the 8311 HA Bridge wiki - documentation for monitoring your XGS-PON O
 
 ## Quick Links
 
+- [[KPI-Reference]] - **NEW!** Understanding each metric and what to look for
 - [[UCG-Fiber-Setup]] - UniFi gateway configuration
 - [[Troubleshooting]] - Common issues and solutions
 - [[Alternative-Deployments]] - systemd, Proxmox, Synology, etc.
