@@ -2,6 +2,47 @@
 
 Example Lovelace configurations for displaying 8311 HA Bridge data.
 
+## Screenshots
+
+### Main Dashboard View
+
+A complete dashboard showing Core Optical & System Health tiles alongside ONU Performance History graphs:
+
+![Main Dashboard](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/dashboard-main.png)
+
+**Left Panel - Core Optical & System Health:**
+- RX/TX Power (dBm), Optic Temp, Voltage, TX Bias, CPU Temp
+- PON Link status, SSH Link status, Ethernet Speed
+- Device info: Vendor, Part Number, PON Mode, Bridge Uptime
+
+**Right Panel - ONU Performance History:**
+- RX/TX Power over time (dBm)
+- Temperature graphs (Optic + CPU)
+- Voltage stability
+- TX Bias current
+
+### Sensor Entity List
+
+All sensors created by the integration:
+
+![Sensors List](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/sensors-list.png)
+
+### Entity Detail Views
+
+**RX Power with History:**
+
+![RX Power Entity](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/entity-rx-power.png)
+
+Shows 5-minute aggregated history graph with source attribute (eeprom51).
+
+**PON Link Status:**
+
+![PON Link Entity](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/entity-pon-link.png)
+
+Shows connection history, state code (51 = O5.1 Associated), and time in current state.
+
+---
+
 ## Basic Card
 
 Simple entities card showing key metrics:
@@ -90,7 +131,7 @@ entities:
 
 Requires [history-explorer-card](https://github.com/alexarch21/history-explorer-card) and [Mushroom](https://github.com/piitaya/lovelace-mushroom) from HACS.
 
-See the [example dashboard](../blob/main/examples/home_assistant_dashboard.yaml) in the repo for a complete configuration.
+See the [example dashboard](https://github.com/pentafive/8311-ha-bridge/blob/main/examples/home_assistant_dashboard.yaml) in the repo for a complete configuration.
 
 ## Useful Automations
 
@@ -130,4 +171,4 @@ action:
 
 ## Contributing
 
-Share your dashboard configs! Add them here or open a PR.
+Share your dashboard configs! Open a PR or submit an issue with your setup.
