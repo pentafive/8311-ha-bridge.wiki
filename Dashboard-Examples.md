@@ -25,7 +25,7 @@ Entity IDs vary based on deployment method:
 | Deployment | Example Entity ID |
 |------------|-------------------|
 | Docker/MQTT | `sensor.8311_onu_was110_xgspon_rx_power` |
-| HACS | `sensor.8311_onu_monitor_rx_power_dbm` |
+| HACS | `sensor.8311_onu_<serial>_rx_power` |
 
 Update the entity IDs in examples below to match your setup.
 
