@@ -159,7 +159,13 @@ entities:
 
 Requires [history-explorer-card](https://github.com/alexarch21/history-explorer-card) and [Mushroom](https://github.com/piitaya/lovelace-mushroom) from HACS.
 
-See the [complete example dashboard](https://github.com/pentafive/8311-ha-bridge/blob/main/examples/home_assistant_dashboard.yaml) in the repo.
+**Choose based on your deployment:**
+- [HACS Dashboard](https://github.com/pentafive/8311-ha-bridge/blob/main/examples/home_assistant_dashboard_hacs.yaml) - For HACS integration users
+- [Docker Dashboard](https://github.com/pentafive/8311-ha-bridge/blob/main/examples/home_assistant_dashboard_docker.yaml) - For Docker/MQTT bridge users
+
+The main difference is entity ID format:
+- HACS: `sensor.8311_onu_<serial>_rx_power`
+- Docker: `sensor.8311_onu_was110_xgspon_rx_power`
 
 ---
 
