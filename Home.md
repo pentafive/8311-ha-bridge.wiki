@@ -82,11 +82,9 @@ See [README](https://github.com/pentafive/8311-ha-bridge#readme) for detailed in
 
 ### Sensors
 
-![Sensors](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/sensors-list.png)
-
-### Diagnostics
-
-![Diagnostics](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/sensors-diagnostic.png)
+| Sensors | Diagnostics |
+|---------|-------------|
+| ![Sensors](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/sensors-list.png) | ![Diagnostics](https://raw.githubusercontent.com/pentafive/8311-ha-bridge/main/images/sensors-diagnostic.png) |
 
 ## Getting Started
 
