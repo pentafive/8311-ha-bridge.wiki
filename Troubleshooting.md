@@ -185,17 +185,30 @@ grep "was110-alias" /var/log/messages | tail -10
 - HACS: Options → increase scan interval
 - Docker: Increase `POLL_INTERVAL_SECONDS` (default: 60, try 120)
 
-### Container memory growth
+### ONU memory growth / SSH daemon overwhelmed
 
-**Cause:** Log accumulation (rare)
+**Symptoms:** ONU Memory Usage sensor climbing steadily, SSH connections failing after hours/days
 
-**Solution:** Restart container periodically or add log rotation
+**Cause:** Prior to v2.2.0, the integration could leak SSH connections on the ONU (one per poll cycle). Each leaked connection left an orphaned `sshd` process on the ONU, consuming memory.
+
+**Solution:** Upgrade to v2.2.0 or later. The SSH connection lifecycle is now properly managed via `asyncssh.is_closed()`. Monitor the Memory Usage and SSH Reconnections sensors to confirm stability.
+
+**If still occurring:** Reboot the ONU to clear accumulated sshd processes, then verify you're running v2.2.0+.
+
+### Diagnostic sensors not visible
+
+**Symptoms:** Only main sensors visible, not health/diagnostic sensors
+
+**Cause:** Diagnostic sensors are hidden by default in HA
+
+**Solution:** Go to the device page → click "Show disabled entities" or filter by "Diagnostic" category. Enable the ones you want.
 
 ---
 
 ## Getting Help
 
 1. **HACS:** Download diagnostics (Settings → Devices & Services → 8311 ONU Monitor → device → Download diagnostics)
-2. **Docker:** Check logs: `docker logs 8311-ha-bridge`
-3. Enable debug mode for detailed logging
-4. Open an issue with logs and configuration (scrub credentials!)
+2. **HACS:** Check HA logs (Settings → System → Logs, filter for `was110_8311`)
+3. **Docker:** Check logs: `docker logs 8311-ha-bridge`
+4. Enable debug mode: `DEBUG_MODE=True` (Docker) or increase HA log level for `custom_components.was110_8311`
+5. Open an issue on [GitHub](https://github.com/pentafive/8311-ha-bridge/issues) with logs and configuration (scrub credentials!)

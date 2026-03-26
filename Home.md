@@ -21,19 +21,26 @@ Welcome to the 8311 HA Bridge wiki - documentation for monitoring your XGS-PON O
 - Voltage and TX Bias Current
 - Optic Temperature
 
+**Fiber Traffic (v2.2.0+):**
+- GEM Downstream/Upstream (bytes)
+- GEM Key Errors
+
 **System Health:**
 - CPU Temperatures (CPU0, CPU1)
+- CPU Load (1m, 5m, 15m)
 - Memory Usage (% and KB)
 - ONU Uptime
 
 **Network Status:**
 - PON Link Status with state codes
+- PON Alarms (LOS, LODS, LOF detection)
 - PON State (O5.1 Associated, etc.)
 - Ethernet Speed (10Gbps)
 - SSH Connection Health
 
 **Device Info:**
 - ISP Detection (AT&T, Frontier, Bell Canada, etc.)
+- OLT Vendor (ISP equipment identification)
 - Vendor, Part Number, Hardware Revision
 - Module Type (potron, bfw)
 - PON Mode (XGS-PON)
