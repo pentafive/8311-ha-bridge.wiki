@@ -61,15 +61,16 @@ Works with any ONU running **8311 community firmware**:
 
 ## Installation Options
 
-### Option 1: HACS Integration (Recommended)
+### Option 1: Home Assistant Integration (Recommended)
 
 Native Home Assistant integration with UI configuration:
 
-1. Open HACS → Custom repositories
-2. Add `https://github.com/pentafive/8311-ha-bridge` as Integration
-3. Install "8311 ONU Monitor"
-4. Restart Home Assistant
-5. Add integration via Settings → Devices & Services
+1. Open **Settings → Marketplace** (Home Assistant 2026.11 or newer; on older versions, open **HACS**)
+2. Search for "8311 ONU Monitor" and install it
+3. Restart Home Assistant if asked (HACS always needs a restart)
+4. Add the integration via Settings → Devices & Services
+
+Requires Home Assistant 2024.12 or newer.
 
 ### Option 2: Docker/MQTT Bridge
 
@@ -97,7 +98,7 @@ See [README](https://github.com/pentafive/8311-ha-bridge#readme) for detailed in
 
 1. Install [8311 community firmware](https://github.com/up-n-atom/8311) on your ONU
 2. Configure network routing (see [[UCG-Fiber-Setup]] for UniFi)
-3. Choose HACS or Docker deployment
+3. Choose the Home Assistant integration or the Docker deployment
 4. Sensors appear automatically in Home Assistant
 
 ## Contributing

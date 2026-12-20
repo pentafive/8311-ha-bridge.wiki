@@ -2,14 +2,14 @@
 
 Common issues and solutions for 8311 HA Bridge.
 
-## HACS Integration Issues
+## Home Assistant Integration Issues
 
 ### Integration not appearing after install
 
 **Solutions:**
 1. Restart Home Assistant (not just reload)
 2. Clear browser cache
-3. Check HACS → Integrations → 8311 ONU Monitor is installed
+3. Check that 8311 ONU Monitor is listed as installed under Settings → Marketplace (HACS on Home Assistant older than 2026.11)
 
 ### Sensors showing "Unknown" or "Unavailable"
 
@@ -44,12 +44,36 @@ After updating to v2.0.0:
 2. Check Settings → Devices & Services → 8311 ONU Monitor → device
 3. New sensors like ISP, Memory, GTC counters should appear
 
+### Configure dialog fails to open
+
+**Symptoms:** Clicking **Configure** on the integration shows an error. The log has `AttributeError: property 'config_entry' of 'WAS110OptionsFlowHandler' object has no setter`.
+
+**Cause:** Versions up to 2.2.0 set a value that Home Assistant 2025.12 and newer no longer allow.
+
+**Solution:** Update to v2.2.1 or later.
+
+### Occasional "Failed to communicate with ONU" or "Command timed out"
+
+**Symptoms:** Every so often all entities show unavailable for about one poll, although the ONU is reachable.
+
+**Cause:** One poll runs a single chained command on the ONU. Up to v2.2.0 it had to finish within 10 seconds, and an ONU that was briefly busy overran that.
+
+**Solution:** Update to v2.2.1 or later, which allows 30 seconds. If it still happens, raise the scan interval under **Configure**.
+
+### Last Reboot Detected stays "unknown" after an ONU reboot
+
+**Cause:** Fixed in v2.2.1. Earlier versions stored the time in a form Home Assistant rejects, with `ValueError: Invalid datetime` in the log on every poll.
+
+**Solution:** Update to v2.2.1 or later.
+
 ### Re-authentication required
 
 If credentials change:
-1. HA will show "Requires reconfiguration"
-2. Click Configure and enter new credentials
-3. Integration will reconnect
+1. Home Assistant shows that the integration needs attention and offers **Reauthenticate**
+2. Select it and enter the new credentials
+3. The integration reloads and reconnects
+
+**Configure** only changes the scan interval.
 
 ---
 
@@ -169,7 +193,7 @@ grep "was110-alias" /var/log/messages | tail -10
 **Symptoms:** Container running but no data for hours/days
 
 **Prevention:**
-1. Monitor the `onu_uptime` sensor in HA (HACS) or `bridge_uptime` (Docker)
+1. Monitor the `onu_uptime` sensor in HA (integration) or `bridge_uptime` (Docker)
 2. Create HA automation to alert if `ssh_connection` goes offline
 3. Check alias restoration logs periodically
 
@@ -182,7 +206,7 @@ grep "was110-alias" /var/log/messages | tail -10
 **Cause:** Too frequent polling
 
 **Solution:**
-- HACS: Options → increase scan interval
+- Integration: **Configure** → increase scan interval
 - Docker: Increase `POLL_INTERVAL_SECONDS` (default: 60, try 120)
 
 ### ONU memory growth / SSH daemon overwhelmed
@@ -199,16 +223,16 @@ grep "was110-alias" /var/log/messages | tail -10
 
 **Symptoms:** Only main sensors visible, not health/diagnostic sensors
 
-**Cause:** Diagnostic sensors are hidden by default in HA
+**Cause:** Home Assistant lists diagnostic entities in their own **Diagnostic** section of the device page, below the main sensors. They are enabled. Only GPON Serial is disabled by default.
 
-**Solution:** Go to the device page → click "Show disabled entities" or filter by "Diagnostic" category. Enable the ones you want.
+**Solution:** Scroll to the Diagnostic section of the device page. To see GPON Serial, choose "Show disabled entities" (or the entity filter) and enable it.
 
 ---
 
 ## Getting Help
 
-1. **HACS:** Download diagnostics (Settings → Devices & Services → 8311 ONU Monitor → device → Download diagnostics)
-2. **HACS:** Check HA logs (Settings → System → Logs, filter for `was110_8311`)
+1. **Integration:** Download diagnostics (Settings → Devices & Services → 8311 ONU Monitor → device → Download diagnostics)
+2. **Integration:** Check HA logs (Settings → System → Logs, filter for `was110_8311`)
 3. **Docker:** Check logs: `docker logs 8311-ha-bridge`
 4. Enable debug mode: `DEBUG_MODE=True` (Docker) or increase HA log level for `custom_components.was110_8311`
 5. Open an issue on [GitHub](https://github.com/pentafive/8311-ha-bridge/issues) with logs and configuration (scrub credentials!)
